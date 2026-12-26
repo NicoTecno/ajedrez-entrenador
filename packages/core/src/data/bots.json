@@ -1,0 +1,11 @@
+[
+  { "id": "n1", "name": "Primeros pasos", "blurb": "Se equivoca seguido. Para empezar a jugar sin presión.", "elo": 500, "skill": 0, "depth": 1, "movetime": 80, "blunder": 0.35 },
+  { "id": "n2", "name": "Principiante", "blurb": "Ve lo básico pero deja piezas colgadas.", "elo": 800, "skill": 0, "depth": 2, "movetime": 120, "blunder": 0.15 },
+  { "id": "n3", "name": "Aficionado", "blurb": "Calcula pocas jugadas: castiga los errores groseros.", "elo": 1100, "skill": 4, "depth": 4, "movetime": 200, "blunder": 0.05 },
+  { "id": "n4", "name": "Club", "blurb": "Juega ordenado; hay que ganarle con ideas.", "elo": 1400, "uciElo": 1400, "movetime": 400 },
+  { "id": "n5", "name": "Club fuerte", "blurb": "Casi no regala material.", "elo": 1700, "uciElo": 1700, "movetime": 500 },
+  { "id": "n6", "name": "Avanzado", "blurb": "Táctica sólida y buen manejo de finales.", "elo": 2000, "uciElo": 2000, "movetime": 700 },
+  { "id": "n7", "name": "Experto", "blurb": "Un error y lo paga caro.", "elo": 2300, "uciElo": 2300, "movetime": 900 },
+  { "id": "n8", "name": "Maestro", "blurb": "Nivel de maestro internacional.", "elo": 2700, "uciElo": 2700, "movetime": 1000 },
+  { "id": "n9", "name": "Máximo", "blurb": "Stockfish a fuerza completa.", "elo": 3000, "movetime": 1200 }
+]

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ---------- Tokens ---------- */
+:root, [data-theme="dark"] {
+  --bg: #262421;
+  --surface: #302e2b;
+  --surface-2: #3a3835;
+  --surface-3: #454340;
+  --border: #4a4845;
+  --text: #f1f1f0;
+  --text-muted: #a8a7a4;
+  --accent: #81b64c;
+  --accent-strong: #6fa33c;
+  --accent-contrast: #12200a;
+  --sq-light: #ebecd0;
+  --sq-dark: #739552;
+  --shadow: 0 6px 24px rgb(0 0 0 / .35);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #eeeeea;
+  --surface: #ffffff;
+  --surface-2: #f4f3ef;
+  --surface-3: #e7e6e1;
+  --border: #d9d8d2;
+  --text: #25231f;
+  --text-muted: #6c6a64;
+  --accent: #5d9948;
+  --accent-strong: #4d8439;
+  --accent-contrast: #ffffff;
+  --sq-light: #ecedd1;
+  --sq-dark: #7a9c5c;
+  --shadow: 0 6px 24px rgb(40 35 20 / .12);
+  color-scheme: light;
+}
+
+/* Colores de clasificación de jugadas */
+:root {
+  --c-best: #81b64c;
+  --c-excellent: #96bc4b;
+  --c-good: #a3a29f;
+  --c-inaccuracy: #f7c631;
+  --c-mistake: #e58f2a;
+  --c-blunder: #ca3431;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-contrast);
+  --font-sans: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s ease, color .25s ease;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Scrollbars discretos */
+* { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+
+/* ---------- Tablero (chessground) ---------- */
+.board-wrap { width: var(--board, 560px); height: var(--board, 560px); }
+.cg-wrap cg-board {
+  background-color: var(--sq-light);
+  background-image: conic-gradient(var(--sq-dark) 25%, var(--sq-light) 0 50%, var(--sq-dark) 0 75%, var(--sq-light) 0);
+  background-size: 25% 25%;
+  background-repeat: repeat;
+  border-radius: 6px;
+}
+cg-board square.move-dest { background: radial-gradient(rgba(20, 40, 10, .38) 20%, transparent 22%); }
+cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 78%, rgba(20, 40, 10, .38) 80%); }
+cg-board square.move-dest:hover { background: rgba(255, 255, 120, .4); }
+cg-board square.last-move { background-color: rgba(255, 233, 80, .45); }
+cg-board square.selected { background-color: rgba(255, 233, 80, .6); }
+cg-board square.check {
+  background: radial-gradient(ellipse at center, rgba(255,0,0,1) 0%, rgba(231,0,0,1) 25%, rgba(169,0,0,0) 89%, rgba(158,0,0,0) 100%);
+}
+.orientation-white .ranks :nth-child(odd), .orientation-white .files :nth-child(even),
+.orientation-black .ranks :nth-child(even), .orientation-black .files :nth-child(odd) { color: var(--sq-dark); }
+.orientation-white .ranks :nth-child(even), .orientation-white .files :nth-child(odd),
+.orientation-black .ranks :nth-child(odd), .orientation-black .files :nth-child(even) { color: var(--sq-light); }
+.cg-wrap coords { font-weight: 700; font-size: 11px; }
+
+/* ---------- Utilidades de UI ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); cursor: pointer; font-weight: 600;
+  transition: background-color .15s, transform .08s, border-color .15s;
+}
+.btn:hover { background: var(--surface-3); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn-primary { background: var(--accent); border-color: transparent; color: var(--accent-contrast); }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-icon { width: 36px; padding: 0; }
+.input { width: 100%; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
+.input:focus-visible { outline-offset: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.kbd { font-size: 11px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+.eval-fill { transition: height .35s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Layout ---------- */
+.app-shell { display: grid; grid-template-columns: 68px 1fr; height: 100dvh; }
+.app-main { --board: max(300px, min(calc(100dvh - 150px), calc(100vw - 68px - 440px - 40px - 44px - 24px))); }
+.board-area { display: flex; gap: 12px; align-items: stretch; }
+.right-panel { width: 420px; flex: none; }
+@media (max-width: 1023px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 60px; }
+  .rail { order: 2; flex-direction: row !important; justify-content: space-around; border-right: 0 !important; border-top: 1px solid var(--border); padding: 4px 8px !important; }
+  .rail .rail-logo, .rail .rail-spacer { display: none; }
+  .rail { min-width: 0; padding-left: 2px !important; padding-right: 2px !important; gap: 0 !important; }
+  .rail > button { min-width: 0; flex: 1 1 0; font-size: 9.5px; }
+  .app-main { --board: min(calc(100vw - 32px - 40px), 640px); }
+  .main-grid { flex-direction: column; align-items: center; }
+  .right-panel { width: 100%; max-width: 640px; }
+}

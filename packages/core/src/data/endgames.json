@@ -1,0 +1,115 @@
+[
+ {
+  "id": "kq-k",
+  "name": "Dama y rey contra rey",
+  "group": "Mates básicos",
+  "level": 1,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/8/8/4k3/8/8/2Q5/4K3 w - - 0 1",
+  "idea": "Encerrá al rey rival con la dama a un salto de caballo de distancia, empujalo hacia el borde y acercá tu rey para el mate. Cuidado: un descuido da ahogado."
+ },
+ {
+  "id": "kr-k",
+  "name": "Torre y rey contra rey",
+  "group": "Mates básicos",
+  "level": 1,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+  "idea": "Método de la caja: reducí el espacio del rey con la torre, acercá el rey propio hasta lograr la oposición y dá mate en el borde."
+ },
+ {
+  "id": "kbb-k",
+  "name": "Dos alfiles y rey contra rey",
+  "group": "Mates básicos",
+  "level": 2,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+  "idea": "Los dos alfiles forman una barrera de diagonales contiguas. Empujá al rey hacia una esquina con ayuda de tu rey.",
+  "min": 150
+ },
+ {
+  "id": "kbn-k",
+  "name": "Alfil, caballo y rey contra rey",
+  "group": "Mates básicos",
+  "level": 3,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1",
+  "idea": "El mate solo se da en la esquina del color de tu alfil. Hay que llevar al rey rival a la esquina correcta (maniobra “W”).",
+  "min": 150
+ },
+ {
+  "id": "kpk-sexta",
+  "name": "Peón: rey en sexta fila",
+  "group": "Finales de peones",
+  "level": 1,
+  "side": "w",
+  "goal": "win",
+  "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+  "idea": "Con el rey delante del peón y en la sexta fila el final está ganado, sin importar quién mueve."
+ },
+ {
+  "id": "kpk-oposicion",
+  "name": "Peón: ganar la oposición",
+  "group": "Finales de peones",
+  "level": 2,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/8/8/4k3/8/4K3/4P3/8 b - - 0 1",
+  "idea": "Las negras deben mover y ceden el terreno: tu rey toma una casilla clave delante del peón. Después empujá el peón con el rey acompañándolo."
+ },
+ {
+  "id": "kpk-distancia",
+  "name": "Peón: oposición a distancia",
+  "group": "Finales de peones",
+  "level": 2,
+  "side": "w",
+  "goal": "win",
+  "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+  "idea": "Tu rey ya está avanzado y el rival tiene que mover. Cuando quede frente a frente en la misma columna, ganás el espacio para avanzar el peón."
+ },
+ {
+  "id": "kpk-defensa",
+  "name": "Peón: defender con tu rey delante",
+  "group": "Finales de peones",
+  "level": 2,
+  "side": "b",
+  "goal": "draw",
+  "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+  "idea": "Tu rey está delante del peón y el rival tiene que mover. Mantené la oposición (misma columna, una casilla de por medio) y el final es tablas."
+ },
+ {
+  "id": "lucena",
+  "name": "Posición de Lucena",
+  "group": "Finales de torres",
+  "level": 2,
+  "side": "w",
+  "goal": "win",
+  "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+  "idea": "Construí el puente: llevá la torre a la cuarta fila (Tc4) y usala para cubrir los jaques del rey, y así el rey sale y el peón corona."
+ },
+ {
+  "id": "philidor",
+  "name": "Posición de Philidor",
+  "group": "Finales de torres",
+  "level": 2,
+  "side": "b",
+  "goal": "draw",
+  "fen": "3k4/8/r7/3PK3/8/8/8/7R b - - 0 1",
+  "idea": "Defendé con la torre en la sexta fila para impedir que el rey rival avance. Cuando el peón llegue a la sexta, la torre pasa a dar jaques desde atrás."
+ },
+ {
+  "id": "alfil-equivocado",
+  "name": "Alfil equivocado y peón de torre",
+  "group": "Fortalezas y tablas",
+  "level": 2,
+  "side": "b",
+  "goal": "draw",
+  "fen": "6k1/8/6KP/8/8/8/8/5B2 b - - 0 1",
+  "idea": "El alfil no controla la casilla de coronación (h8). Si tu rey se queda en la esquina o cerca de ella, es una fortaleza: no hay forma de echarlo.",
+  "tol": 120
+ }
+]
